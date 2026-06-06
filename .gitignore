@@ -3,15 +3,26 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.env
 venv/
 .venv/
 
-# Output / extracted files
+# Output / extracted files (이미지는 R2에 저장)
 output/
 extracted/
 *.gif
 *.mp4
+*.webp
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Next.js
+.next/
+out/
+node_modules/
+npm-debug.log*
 
 # OS
 .DS_Store
