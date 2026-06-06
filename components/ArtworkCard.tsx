@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Artwork } from "@/lib/types";
+import MediaDisplay from "./MediaDisplay";
 
 interface Props {
   artwork: Artwork;
@@ -20,15 +21,15 @@ export default function ArtworkCard({ artwork, onClick, priority }: Props) {
       onMouseLeave={() => setHovered(false)}
       onClick={onClick}
     >
-      {/* 썸네일 → hover 시 animated WebP로 교체 */}
-      <img
-        src={hovered ? artwork.url : artwork.thumbnailUrl}
+      <MediaDisplay
+        src={artwork.url}
+        thumbnailUrl={artwork.thumbnailUrl}
         alt={artwork.title}
-        loading={priority ? "eager" : "lazy"}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        mode="card"
+        hovered={hovered}
       />
 
-      {/* 애니메이션 아이콘 */}
+      {/* 영상 표시 아이콘 */}
       <div className="absolute right-2 top-2 opacity-0 transition-opacity group-hover:opacity-100">
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-xs text-gallery-gold">
           ▶

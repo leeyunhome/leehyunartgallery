@@ -90,7 +90,7 @@ def upload_file(client, bucket: str, key: str, path: Path, content_type: str, dr
         key,
         ExtraArgs={"ContentType": content_type, "CacheControl": "public, max-age=31536000"},
     )
-    print(f"  ✓ {key}")
+    print(f"  OK {key}")
 
 
 def main():

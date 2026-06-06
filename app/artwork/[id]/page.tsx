@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getArtwork, getArtworks } from "@/lib/storage";
 import ArtworkCard from "@/components/ArtworkCard";
+import MediaDisplay from "@/components/MediaDisplay";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -39,7 +40,6 @@ export default async function ArtworkPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 animate-slide-up">
-      {/* 뒤로가기 */}
       <Link
         href="/gallery"
         className="mb-8 inline-flex items-center gap-2 text-sm text-gallery-muted hover:text-gallery-text transition-colors"
@@ -48,16 +48,15 @@ export default async function ArtworkPage({ params }: Props) {
       </Link>
 
       <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
-        {/* 작품 뷰어 */}
         <div className="flex items-start justify-center">
-          <img
+          <MediaDisplay
             src={artwork.url}
+            thumbnailUrl={artwork.thumbnailUrl}
             alt={artwork.title}
-            className="max-h-[80vh] w-full rounded-sm object-contain shadow-2xl shadow-black/60"
+            mode="detail"
           />
         </div>
 
-        {/* 메타 정보 */}
         <aside className="space-y-6">
           <div>
             <p className="text-xs tracking-widest text-gallery-gold uppercase">{artwork.category}</p>
@@ -93,10 +92,7 @@ export default async function ArtworkPage({ params }: Props) {
             <p className="mb-2 text-xs tracking-widest text-gallery-muted uppercase">태그</p>
             <div className="flex flex-wrap gap-1.5">
               {artwork.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-gallery-border px-3 py-1 text-xs text-gallery-muted"
-                >
+                <span key={tag} className="rounded-full border border-gallery-border px-3 py-1 text-xs text-gallery-muted">
                   #{tag}
                 </span>
               ))}
@@ -112,7 +108,6 @@ export default async function ArtworkPage({ params }: Props) {
         </aside>
       </div>
 
-      {/* 관련 작품 */}
       {related.length > 0 && (
         <section className="mt-20">
           <div className="mb-6">

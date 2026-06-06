@@ -3,6 +3,7 @@
 import { useEffect, useCallback } from "react";
 import Link from "next/link";
 import type { Artwork } from "@/lib/types";
+import MediaDisplay from "./MediaDisplay";
 
 interface Props {
   artwork: Artwork;
@@ -35,7 +36,6 @@ export default function Lightbox({ artwork, onClose, onPrev, onNext }: Props) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 animate-fade-in"
       onClick={onClose}
     >
-      {/* 닫기 */}
       <button
         className="absolute right-4 top-4 p-2 text-gallery-muted hover:text-gallery-text transition-colors z-10"
         onClick={onClose}
@@ -44,7 +44,6 @@ export default function Lightbox({ artwork, onClose, onPrev, onNext }: Props) {
         <span className="text-2xl">×</span>
       </button>
 
-      {/* 이전 */}
       {onPrev && (
         <button
           className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-gallery-muted hover:text-gallery-text transition-colors z-10"
@@ -55,7 +54,6 @@ export default function Lightbox({ artwork, onClose, onPrev, onNext }: Props) {
         </button>
       )}
 
-      {/* 다음 */}
       {onNext && (
         <button
           className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-gallery-muted hover:text-gallery-text transition-colors z-10"
@@ -66,33 +64,25 @@ export default function Lightbox({ artwork, onClose, onPrev, onNext }: Props) {
         </button>
       )}
 
-      {/* 콘텐츠 */}
       <div
         className="flex max-h-[90vh] w-full max-w-6xl flex-col gap-4 px-16 md:flex-row md:items-center"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* 이미지 */}
         <div className="flex flex-1 items-center justify-center">
-          <img
+          <MediaDisplay
             src={artwork.url}
+            thumbnailUrl={artwork.thumbnailUrl}
             alt={artwork.title}
-            className="max-h-[75vh] max-w-full rounded-sm object-contain shadow-2xl"
+            mode="lightbox"
           />
         </div>
 
-        {/* 메타 */}
         <div className="w-full shrink-0 space-y-4 md:w-64">
           <div>
-            <p className="text-xs tracking-widest text-gallery-gold uppercase">
-              {artwork.category}
-            </p>
-            <h2 className="mt-1 text-xl font-semibold text-gallery-text">
-              {artwork.title}
-            </h2>
+            <p className="text-xs tracking-widest text-gallery-gold uppercase">{artwork.category}</p>
+            <h2 className="mt-1 text-xl font-semibold text-gallery-text">{artwork.title}</h2>
             {artwork.description && (
-              <p className="mt-2 text-sm leading-relaxed text-gallery-muted">
-                {artwork.description}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-gallery-muted">{artwork.description}</p>
             )}
           </div>
 
@@ -105,10 +95,7 @@ export default function Lightbox({ artwork, onClose, onPrev, onNext }: Props) {
 
           <div className="flex flex-wrap gap-1.5">
             {artwork.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-gallery-border px-2.5 py-0.5 text-xs text-gallery-muted"
-              >
+              <span key={tag} className="rounded-full border border-gallery-border px-2.5 py-0.5 text-xs text-gallery-muted">
                 #{tag}
               </span>
             ))}
